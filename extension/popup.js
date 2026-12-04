@@ -292,21 +292,38 @@
     }
   }
 
-  async function fetchOnePdf(inv) {
-    // Use background service worker for Stripe hosts; use in-page fetch for same-origin portals
-    const isStripe =
-      inv.isStripeHosted ||
-      /https:\/\/(billing|invoice|pay|files)\.stripe\.com\//i.test(inv.sourceUrl || "");
-
-    if (isStripe) {
-      return new Promise((resolve) => {
-        chrome.runtime.sendMessage({ type: "FETCH_PDF", invoice: inv }, (res) => {
-          resolve(res || { ok: false, error: "Background worker returned no response" });
-        });
-      });
+  async function ensureOriginPermissionFor(invoices) {
+    const origins = new Set();
+    for (const inv of invoices) {
+      try {
+        const u = new URL(inv.directPdfUrl || inv.sourceUrl);
+        if (u.protocol === "https:" && !/(billing|invoice|pay|files)\.stripe\.com$/i.test(u.hostname)) {
+          origins.add(`${u.origin}/*`);
+        }
+      } catch (_) {}
     }
+    if (origins.size === 0) return true;
+    const list = Array.from(origins);
+    const already = await chrome.permissions.contains({ origins: list });
+    if (already) return true;
+    try {
+      return await chrome.permissions.request({ origins: list });
+    } catch (_) {
+      return false;
+    }
+  }
 
-    // Same-origin in-page fetch uses the tab's authenticated cookies without extra host permissions
+  async function fetchOnePdf(inv) {
+    // Background worker can follow cross-origin 302 redirects (e.g. claude.ai -> pay.stripe.com/pdf)
+    // seamlessly when host permission (built-in Stripe or optional active-site) is granted.
+    const bgRes = await new Promise((resolve) => {
+      chrome.runtime.sendMessage({ type: "FETCH_PDF", invoice: inv }, (res) => {
+        resolve(res || { ok: false, error: "Background worker returned no response" });
+      });
+    });
+    if (bgRes && bgRes.ok) return bgRes;
+
+    // Fallback: same-origin in-page fetch (works without extra host permission if PDF doesn't redirect cross-origin)
     try {
       const targetUrl = inv.directPdfUrl || inv.sourceUrl;
       const [{ result }] = await chrome.scripting.executeScript({
@@ -323,12 +340,7 @@
       if (result && result.ok) return result;
     } catch (_) {}
 
-    // Last resort: try background fetch
-    return new Promise((resolve) => {
-      chrome.runtime.sendMessage({ type: "FETCH_PDF", invoice: inv }, (res) => {
-        resolve(res || { ok: false, error: "Download failed" });
-      });
-    });
+    return bgRes;
   }
 
   function triggerBlobDownload(blob, filename) {
@@ -363,6 +375,10 @@
       state.isPaid,
       PORTALZIP_CONFIG.FREE_INVOICE_LIMIT
     );
+
+    // Must run synchronously inside user-gesture handler before async fetches
+    await ensureOriginPermissionFor(allowed);
+
     const vendorOverride = (els.vendorInput.value || state.vendor || "Vendor").trim();
     const tpl = els.filenameTemplate.value;
 
@@ -378,6 +394,7 @@
     const csvRows = [];
     const usedNames = new Set();
     let failed = 0;
+    let lastError = "";
 
     for (let i = 0; i < allowed.length; i++) {
       if (state.stopRequested) break;
@@ -398,6 +415,7 @@
         csvRows.push({ ...enriched, filename });
       } else {
         failed++;
+        if (res && res.error) lastError = res.error;
       }
 
       els.progressBar.style.width = `${Math.round(((i + 1) / allowed.length) * 100)}%`;
@@ -414,10 +432,13 @@
       triggerBlobDownload(new Blob([zipBytes], { type: "application/zip" }), zipName);
 
       const extra = lockedCount > 0 ? ` Unlock Pro to include the other ${lockedCount} selected PDFs.` : "";
-      const failNote = failed > 0 ? ` (${failed} could not be fetched)` : "";
+      const failNote = failed > 0 ? ` (${failed} failed: ${lastError || "unknown"})` : "";
       showStatus(`Saved ${zipEntries.length - 1} PDF(s) + summary CSV to ${zipName}.${failNote}${extra}`, failed ? "warn" : "ok");
     } else {
-      showStatus("Could not fetch PDFs from those links. Make sure you are signed into the billing portal.", "err");
+      showStatus(
+        `Could not fetch PDFs${lastError ? ` (${lastError})` : ""}. Make sure you allowed access to this billing site and are signed in.`,
+        "err"
+      );
     }
 
     state.running = false;

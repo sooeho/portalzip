@@ -33,7 +33,12 @@
     "https://billing.stripe.com/*",
     "https://invoice.stripe.com/*",
     "https://pay.stripe.com/*",
-    "https://files.stripe.com/*"
+    "https://files.stripe.com/*",
+    "https://*.s3.amazonaws.com/*",
+    "https://*.s3.*.amazonaws.com/*"
+  ],
+  "optional_host_permissions": [
+    "https://*/*"
   ],
   "content_scripts": [
     {

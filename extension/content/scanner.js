@@ -6,18 +6,29 @@
   "use strict";
 
   function getRowText(anchor) {
-    const row = anchor.closest(
-      'tr, [role="row"], li, article, [data-testid*="invoice"], [data-testid*="Invoice"], [class*="Invoice"], [class*="invoice"], [class*="Row"], [class*="row"]'
-    );
-    if (row && row.innerText && row.innerText.length <= 500) {
-      return row.innerText;
+    // 1. Prefer real table rows first
+    const tr = anchor.closest('tr, [role="row"]');
+    if (tr && tr.innerText && tr.innerText.length <= 600) {
+      const t = tr.innerText.trim();
+      if (PortalZipParser.parseInvoiceDate(t) || PortalZipParser.parseAmount(t).amount) {
+        return t;
+      }
     }
-    // Walk up up to 4 ancestors for React/Tailwind div-grid tables (e.g. claude.ai, Vercel, Linear)
+    // 2. Walk up ancestors (up to 6 levels) until we hit a row containing a date or currency amount.
+    // Avoids Tailwind utility classes like "flex-row" matching a tiny button wrapper.
     let el = anchor.parentElement;
-    for (let depth = 0; depth < 4 && el; depth++) {
+    for (let depth = 0; depth < 6 && el && el !== document.body; depth++) {
       const txt = (el.innerText || "").trim();
-      if (txt.length > 500) break;
-      if (PortalZipParser.parseInvoiceDate(txt) || PortalZipParser.parseAmount(txt).amount) {
+      if (txt.length > 600) break;
+      const hasDate = Boolean(PortalZipParser.parseInvoiceDate(txt));
+      const hasAmt = Boolean(PortalZipParser.parseAmount(txt).amount);
+      if (hasDate && hasAmt) return txt;
+      if (hasDate || hasAmt) {
+        // Check one level higher in case date and amount are in sibling wrappers
+        const parentTxt = el.parentElement ? (el.parentElement.innerText || "").trim() : "";
+        if (parentTxt.length <= 600 && PortalZipParser.parseInvoiceDate(parentTxt) && PortalZipParser.parseAmount(parentTxt).amount) {
+          return parentTxt;
+        }
         return txt;
       }
       el = el.parentElement;
