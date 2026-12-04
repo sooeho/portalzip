@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "PortalZip — Stripe Billing Portal Bulk Invoice & Receipt Downloader",
+  "short_name": "PortalZip",
+  "version": "1.0.0",
+  "description": "Bulk download all invoices & receipts from Stripe Billing Portals (OpenAI, Claude, Cursor, SaaS) into one named ZIP + CSV. 100% local.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "PortalZip — Bulk Download Invoices",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "downloads"
+  ],
+  "host_permissions": [
+    "https://billing.stripe.com/*",
+    "https://invoice.stripe.com/*",
+    "https://pay.stripe.com/*",
+    "https://files.stripe.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://extensionpay.com/*"],
+      "js": ["lib/ExtPay.js"],
+      "run_at": "document_start"
+    }
+  ]
+}

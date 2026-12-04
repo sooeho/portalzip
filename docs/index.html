@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PortalZip — Bulk Download Stripe Billing Portal Invoices as ZIP + CSV</title>
+  <meta name="description" content="Download every invoice & receipt PDF from Stripe Customer Billing Portals (OpenAI, Claude, Cursor, Vercel, Supabase, Linear & 100,000+ SaaS tools) in one click. 100% local in Chrome." />
+  <style>
+    :root { --bg: #f8fafc; --surface: #ffffff; --text: #0f172a; --muted: #475569; --accent: #4f46e5; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; }
+    .wrap { max-width: 880px; margin: 0 auto; padding: 48px 20px 72px; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 56px; }
+    .brand { font-weight: 800; font-size: 20px; color: var(--text); text-decoration: none; }
+    nav a { color: var(--muted); text-decoration: none; margin-left: 20px; font-size: 14px; font-weight: 600; }
+    h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.12; letter-spacing: -0.025em; margin: 0 0 18px; }
+    .lead { font-size: 18px; color: var(--muted); max-width: 660px; margin: 0 0 28px; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 48px; }
+    .btn { display: inline-block; padding: 13px 22px; border-radius: 10px; font-weight: 700; text-decoration: none; font-size: 15px; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-ghost { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 48px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+    .card h3 { margin: 0 0 8px; font-size: 16px; }
+    .card p { margin: 0; font-size: 14px; color: var(--muted); }
+    .pricing { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .price-big { font-size: 32px; font-weight: 800; margin: 6px 0; }
+    ul { padding-left: 18px; color: var(--muted); font-size: 14px; }
+    footer { margin-top: 56px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); padding-top: 20px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    footer a { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./">PortalZip</a>
+      <nav>
+        <a href="#pricing">Pricing</a>
+        <a href="./privacy.html">Privacy Policy</a>
+      </nav>
+    </header>
+
+    <h1>Stop clicking &ldquo;Download PDF&rdquo; 50 times at tax time.</h1>
+    <p class="lead">
+      PortalZip bulk-downloads every invoice &amp; receipt PDF from <strong>Stripe Customer Billing Portals</strong>
+      (OpenAI, ChatGPT, Claude, Cursor, Vercel, Supabase, Linear, Figma &amp; 100,000+ SaaS tools) into one cleanly named
+      <code>.ZIP</code> + accounting <code>.CSV</code> &mdash; 100% locally in Chrome.
+    </p>
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#pricing">Install for Chrome &mdash; Free</a>
+      <a class="btn btn-ghost" href="./privacy.html">100% Local Privacy Guarantee</a>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Auto-Expands &ldquo;View More&rdquo;</h3>
+        <p>Loads your full billing history automatically, filters by date range (This Year, Last 90d, Custom), and extracts every invoice link.</p>
+      </div>
+      <div class="card">
+        <h3>Clean Bookkeeping Filenames</h3>
+        <p>Names every PDF cleanly (e.g. <code>2026-11-01_OpenAI_8F3A12-0012.pdf</code>) and bundles an Excel / QuickBooks summary CSV.</p>
+      </div>
+      <div class="card">
+        <h3>Zero Servers, Zero Logins</h3>
+        <p>Runs strictly inside your local Chrome browser. Your invoices, billing history, and credentials never touch an external server.</p>
+      </div>
+    </div>
+
+    <section id="pricing" class="pricing">
+      <div>
+        <h3>Free</h3>
+        <div class="price-big">$0</div>
+        <ul>
+          <li>Up to 3 PDFs per ZIP archive</li>
+          <li>Unlimited CSV table exports</li>
+          <li>All filename templates &amp; date filters</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Pro Lifetime</h3>
+        <div class="price-big">$19 <span style="font-size:14px;font-weight:600;color:var(--muted)">one-time</span></div>
+        <ul>
+          <li>Unlimited PDFs per ZIP archive</li>
+          <li>Works across all your SaaS billing portals</li>
+          <li>No subscription &mdash; expense once to your business</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      <span>PortalZip is an independent tool and is not affiliated with or endorsed by Stripe, Inc.</span>
+      <span><a href="./privacy.html">Privacy Policy</a></span>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PortalZip</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <img src="icons/icon32.png" alt="PortalZip" class="logo" />
+        <div>
+          <div class="title-row">
+            <h1>PortalZip</h1>
+            <span id="planBadge" class="badge badge-free">Free</span>
+          </div>
+          <p class="subtitle">100% local invoice ZIP + CSV</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="rescanBtn" class="icon-btn" title="Rescan active tab">&#x21bb;</button>
+      </div>
+    </header>
+
+    <section class="portal-bar">
+      <div class="portal-meta">
+        <span id="portalTag" class="portal-tag">Scanning...</span>
+        <input id="vendorInput" type="text" class="vendor-input" placeholder="Vendor name" aria-label="Vendor name" />
+      </div>
+      <button id="expandBtn" class="btn-subtle" title="Auto-click 'View more' to load older invoices">
+        Load older
+      </button>
+    </section>
+
+    <section class="filters">
+      <div class="preset-row">
+        <button class="chip active" data-preset="all">All</button>
+        <button class="chip" data-preset="year">This Year</button>
+        <button class="chip" data-preset="90d">90 Days</button>
+        <button class="chip" data-preset="365d">12 Months</button>
+      </div>
+      <div class="date-row">
+        <label>
+          <span>From</span>
+          <input id="startDate" type="date" />
+        </label>
+        <label>
+          <span>To</span>
+          <input id="endDate" type="date" />
+        </label>
+      </div>
+      <div class="template-row">
+        <label for="filenameTemplate">Filename format</label>
+        <select id="filenameTemplate">
+          <option value="{date}_{vendor}_{id}.pdf">2026-11-01_OpenAI_INV123.pdf</option>
+          <option value="{vendor}_{date}_{amount}.pdf">OpenAI_2026-11-01_USD20.pdf</option>
+          <option value="{date}_{amount}_{vendor}_{id}.pdf">2026-11-01_USD20_OpenAI_INV123.pdf</option>
+          <option value="{id}_{date}.pdf">INV123_2026-11-01.pdf</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="list-header">
+      <label class="select-all-label">
+        <input id="selectAll" type="checkbox" checked />
+        <span id="countLabel">0 invoices found</span>
+      </label>
+      <span id="totalAmountLabel" class="total-label"></span>
+    </section>
+
+    <main id="invoiceList" class="invoice-list">
+      <div class="empty-state">
+        Open a Stripe Billing Portal (OpenAI, Claude, Cursor, Vercel, etc.) or any billing page, then click Rescan.
+      </div>
+    </main>
+
+    <section id="progressBox" class="progress-box hidden">
+      <div class="progress-top">
+        <span id="progressText">Downloading 0 / 0...</span>
+        <button id="stopBtn" class="btn-danger-xs">Stop</button>
+      </div>
+      <div class="progress-track">
+        <div id="progressBar" class="progress-fill" style="width: 0%"></div>
+      </div>
+    </section>
+
+    <div id="statusBanner" class="status-banner hidden"></div>
+
+    <section id="upgradeBanner" class="upgrade-banner hidden">
+      <div class="upgrade-copy">
+        <strong id="upgradeTitle">Free plan includes 3 PDFs per ZIP</strong>
+        <span>Unlock unlimited bulk downloads forever — $19 one-time.</span>
+      </div>
+      <div class="upgrade-actions">
+        <button id="upgradeBtn" class="btn-pro">Unlock Pro</button>
+        <button id="loginBtn" class="btn-link">Restore</button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <button id="downloadZipBtn" class="btn-primary" disabled>
+        Download ZIP + CSV
+      </button>
+      <button id="downloadCsvBtn" class="btn-secondary" disabled title="Export invoice table to CSV (always free)">
+        CSV Only
+      </button>
+    </footer>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="lib/parser.js"></script>
+  <script src="lib/zip.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
