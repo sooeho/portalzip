@@ -43,7 +43,7 @@ Disclaimer: PortalZip is an independent tool and is not affiliated with, endorse
 - **`scripting`**: Used to inject the local invoice scanner into the active tab on user click (to read invoice links, optionally click "View more", and download same-origin PDFs).
 - **`storage`**: Used to save the user's preferred filename format locally and to store ExtensionPay Pro license status.
 - **`downloads`**: Used to save the locally assembled `.zip` archive and `.csv` summary file to the user's Downloads folder.
-- **Host permissions (`billing.stripe.com`, `invoice.stripe.com`, `pay.stripe.com`, `files.stripe.com`, `*.s3.amazonaws.com`, `*.s3.*.amazonaws.com`)**: Required so the background service worker can fetch Stripe invoice PDFs locally and follow Stripe's `303` redirect to its S3 PDF storage (`stripe-upload-api.s3.*.amazonaws.com`) without CORS blocks.
+- **Host permissions (`billing.stripe.com`, `invoice.stripe.com`, `pay.stripe.com`, `files.stripe.com`, `*.amazonaws.com`)**: Required so the background service worker can fetch Stripe invoice PDFs locally and follow Stripe's `303` redirect to its S3 PDF storage (`stripe-upload-api.s3.*.amazonaws.com`) without CORS blocks.
 - **Optional host permissions (`https://*/*`)**: Never requested at install; only requested on-demand for a specific non-Stripe billing portal if its download links redirect cross-origin.
 - **Remote code**: **No** (all code including `ExtPay.js` and the ZIP builder is bundled inside the extension package).
 

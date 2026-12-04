@@ -171,3 +171,16 @@ print('ZIP_OK')`,
     fs.unlinkSync(tmpZip);
   }
 });
+
+test("manifest.json host_permissions use valid Chrome match patterns (no middle wildcards)", () => {
+  const manifest = JSON.parse(fs.readFileSync(new URL("../extension/manifest.json", import.meta.url), "utf8"));
+  const all = [...(manifest.host_permissions || []), ...(manifest.optional_host_permissions || [])];
+  for (const pat of all) {
+    assert.match(pat, /^https:\/\/(\*|\*\.[a-z0-9.-]+|[a-z0-9.-]+)\/\*$/i, `Invalid Chrome match pattern: ${pat}`);
+    const host = pat.slice("https://".length, -2);
+    if (host !== "*") {
+      const stripped = host.startsWith("*.") ? host.slice(2) : host;
+      assert.ok(!stripped.includes("*"), `Wildcard only allowed at start of host: ${pat}`);
+    }
+  }
+});
