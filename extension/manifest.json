@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "PortalZip — Stripe Billing Portal Bulk Invoice & Receipt Downloader",
+  "name": "PortalZip — Bulk Invoice & Receipt Downloader for Stripe Portals",
   "short_name": "PortalZip",
-  "version": "1.0.0",
-  "description": "Bulk download invoices & receipts from Stripe Billing Portals (OpenAI, Claude, Cursor, SaaS) into one named ZIP + CSV. Local.",
+  "version": "1.0.1",
+  "description": "Bulk download invoices & receipts from Stripe Customer Billing Portals and SaaS billing pages into one named ZIP + CSV. Local.",
   "icons": {
     "16": "icons/icon16.png",
     "32": "icons/icon32.png",

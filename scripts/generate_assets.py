@@ -82,7 +82,7 @@ def draw_store_screenshot() -> Image.Image:
 
     d.text((96, 218), "Download ALL invoices\nfrom Stripe Billing Portals\nin one click.",
            font=_font(38, bold=True), fill=(15, 23, 42), spacing=12)
-    d.text((96, 395), "Works on OpenAI, Claude, Cursor, Vercel,\nSupabase, Linear, Figma & 100,000+ SaaS portals.",
+    d.text((96, 395), "Works on Stripe Customer Billing Portals\nand SaaS billing history pages — no setup.",
            font=_font(20), fill=(71, 85, 105), spacing=8)
 
     bullets = [
@@ -113,7 +113,7 @@ def draw_store_screenshot() -> Image.Image:
     d.rounded_rectangle([px + 20, py + 76, px + pw - 20, py + 118], radius=10, fill=(248, 250, 252), outline=(226, 232, 240))
     d.rounded_rectangle([px + 30, py + 86, px + 185, py + 108], radius=6, fill=(238, 242, 255))
     d.text((px + 38, py + 90), "Stripe Billing Portal", font=_font(13, bold=True), fill=(79, 70, 229))
-    d.text((px + 196, py + 90), "OpenAI", font=_font(14, bold=True), fill=(15, 23, 42))
+    d.text((px + 196, py + 90), "Acme Cloud", font=_font(14, bold=True), fill=(15, 23, 42))
     d.rounded_rectangle([px + pw - 115, py + 84, px + pw - 28, py + 110], radius=7, fill=(255, 255, 255), outline=(203, 213, 225))
     d.text((px + pw - 104, py + 90), "Load older", font=_font(12, bold=True), fill=(51, 65, 85))
 

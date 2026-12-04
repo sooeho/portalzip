@@ -3,31 +3,30 @@
 ## 1. Store Listing Metadata (Copy-Paste into Chrome Web Store Developer Dashboard)
 
 **Extension Name:**
-`PortalZip — Stripe Billing Portal Bulk Invoice & Receipt Downloader`
+`PortalZip — Bulk Invoice & Receipt Downloader for Stripe Portals`
 
-**Short Summary (132 chars max — 129 chars):**
-`Bulk download all invoices & receipts from Stripe Billing Portals (OpenAI, Claude, Cursor, SaaS) into one named ZIP + CSV. Local.`
+**Short Summary (126 chars):**
+`Bulk download invoices & receipts from Stripe Customer Billing Portals and SaaS billing pages into one named ZIP + CSV. Local.`
 
 **Category:**
-`Productivity` (or `Workflow & Planning`)
+`Workflow & Planning`
 
 **Detailed Description:**
 ```text
-Stop clicking "Download PDF" 50 times every quarter or tax season.
+Stop clicking "Download PDF" dozens of times every quarter or tax season.
 
-PortalZip bulk-downloads every invoice and receipt PDF from Stripe Customer Billing Portals (billing.stripe.com) — used by OpenAI / ChatGPT, Anthropic / Claude, Cursor, Vercel, Supabase, Midjourney, Linear, Figma, ElevenLabs, Notion, and 100,000+ other SaaS tools — and bundles them into one cleanly named .ZIP archive plus an Excel / QuickBooks summary CSV.
+PortalZip bulk-downloads every invoice and receipt PDF from Stripe Customer Billing Portals (billing.stripe.com) and web SaaS billing history pages, bundling them into one cleanly named .ZIP archive plus an Excel / QuickBooks summary CSV.
 
 KEY FEATURES
-• Built for Stripe Customer Billing Portals: auto-detects invoice history rows, expands "View more" pagination automatically, resolves hosted Stripe invoice pages (invoice.stripe.com), and grabs every official invoice PDF.
-• Also works on universal web billing pages with direct PDF invoice/receipt links.
+• Built for Stripe Customer Billing Portals & SaaS billing pages: detects invoice history rows, expands "View more" pagination automatically, and downloads every official invoice PDF.
 • Date-range filtering: filter by All, This Year, Last 90 Days, Last 12 Months, or a custom From/To date range.
-• Clean bookkeeping filenames: choose from 4 templates (e.g. 2026-11-01_OpenAI_8F3A12-0012.pdf) with automatic duplicate handling.
+• Clean bookkeeping filenames: choose from 4 templates (e.g. 2026-11-01_Vendor_INV-0012.pdf) with official Stripe invoice numbers auto-extracted and duplicate handling.
 • Accounting summary CSV included: UTF-8 Excel-ready CSV with date, vendor, invoice ID, amount, currency, status, and filename.
-• 100% local & private: runs entirely in your Chrome browser using your existing session. No account, no OAuth, no cloud upload, zero servers.
+• 100% local & private: runs entirely inside Chrome using your existing browser session. No account, no OAuth, no cloud upload, zero servers.
 
 TRANSPARENT PRICING
 • Free: up to 3 PDFs per ZIP export + unlimited CSV table exports forever.
-• Pro ($19 one-time, no subscription): unlimited PDFs per ZIP archive across all your SaaS billing portals. Buy once and expense it to your business.
+• Pro ($19 one-time, no subscription): unlimited PDFs per ZIP archive across all your billing portals.
 
 PRIVACY
 Your invoices never leave your computer. PortalZip has no backend servers and collects zero browsing or financial data.
