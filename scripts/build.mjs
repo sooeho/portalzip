@@ -36,4 +36,31 @@ const zipBytes = createZip(entries);
 fs.mkdirSync(distDir, { recursive: true });
 const outFile = path.join(distDir, `portalzip-v${manifest.version}-cws.zip`);
 fs.writeFileSync(outFile, zipBytes);
-console.log(`Packaged ${entries.length} files (${(zipBytes.length / 1024).toFixed(1)} KB) -> ${outFile}`);
+console.log(`Packaged Chrome/Edge: ${entries.length} files (${(zipBytes.length / 1024).toFixed(1)} KB) -> ${outFile}`);
+
+// Build Firefox AMO MV3 package (uses background.scripts + gecko ID + extensionpay.com host permission)
+const ffManifest = {
+  ...manifest,
+  background: {
+    scripts: ["config.js", "lib/ExtPay.js", "lib/parser.js", "background.js"],
+  },
+  host_permissions: [
+    ...(manifest.host_permissions || []),
+    "https://extensionpay.com/*",
+  ],
+  browser_specific_settings: {
+    gecko: {
+      id: "portalzip@sooeho.github.io",
+      strict_min_version: "109.0",
+    },
+  },
+};
+const ffEntries = entries.map((e) =>
+  e.name === "manifest.json"
+    ? { name: e.name, data: Buffer.from(JSON.stringify(ffManifest, null, 2) + "\n", "utf8") }
+    : e
+);
+const ffZipBytes = createZip(ffEntries);
+const ffOutFile = path.join(distDir, `portalzip-v${manifest.version}-firefox.zip`);
+fs.writeFileSync(ffOutFile, ffZipBytes);
+console.log(`Packaged Firefox AMO: ${ffEntries.length} files (${(ffZipBytes.length / 1024).toFixed(1)} KB) -> ${ffOutFile}`);

@@ -64,3 +64,6 @@ Disclaimer: PortalZip is an independent tool and is not affiliated with, endorse
    - Upload `store/screenshot-1280x800.png` and `store/promo-440x280.png`
    - Paste the description, privacy URL (`https://sooeho.github.io/portalzip/privacy.html`), and permission justifications above.
    - Click **Submit for review** (usually approved in 1–3 business days).
+5. **Also publish FREE (\$0) on Firefox Add-ons (AMO) & Microsoft Edge Add-ons:**
+   - **Firefox AMO** (https://addons.mozilla.org/developers/ — **\$0 fee**): upload `dist/portalzip-v1.0.0-firefox.zip` + same description & screenshots.
+   - **Microsoft Edge Add-ons** (https://partner.microsoft.com/en-us/dashboard/microsoftedge — **\$0 fee**): upload the exact same `dist/portalzip-v1.0.0-cws.zip` + same description & screenshots.

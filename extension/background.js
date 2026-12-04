@@ -3,7 +3,9 @@
  * Handles ExtensionPay license checks and cross-origin Stripe invoice PDF resolution/fetching.
  * Strictly 100% local: invoice PDFs are never sent to any third-party server.
  */
-importScripts("config.js", "lib/ExtPay.js", "lib/parser.js");
+if (typeof importScripts === "function") {
+  importScripts("config.js", "lib/ExtPay.js", "lib/parser.js");
+}
 
 const _bootExtPay = ExtPay(PORTALZIP_CONFIG.EXTPAY_ID);
 _bootExtPay.startBackground();
