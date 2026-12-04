@@ -163,6 +163,23 @@
   }
 
   /**
+   * Extract an official invoice number from an HTTP Content-Disposition header, e.g.:
+   *   attachment; filename="Invoice-8F3A12C4-0012.pdf" -> "8F3A12C4-0012"
+   */
+  function parseContentDispositionInvoiceId(headerValue) {
+    if (!headerValue) return null;
+    const s = String(headerValue);
+    const m = s.match(/filename\*?=(?:UTF-8''|")?([^";\r\n]+)/i);
+    if (!m) return null;
+    let fname = m[1].trim().replace(/^["']|["']$/g, "");
+    try {
+      fname = decodeURIComponent(fname);
+    } catch (_) {}
+    const base = fname.replace(/\.pdf$/i, "").replace(/^(?:Invoice|Receipt)[-_ ]+/i, "").trim();
+    return base || null;
+  }
+
+  /**
    * Parse a Stripe hosted invoice HTML page (invoice.stripe.com/i/...) to extract
    * direct PDF / receipt URLs and official invoice number / vendor name.
    */
@@ -444,6 +461,7 @@
     parseStatus,
     parseInvoiceId,
     normalizeStripePdfUrl,
+    parseContentDispositionInvoiceId,
     parseStripeHostedInvoiceHtml,
     detectPortal,
     isInvoiceLink,

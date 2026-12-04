@@ -35,56 +35,72 @@ async function fetchPdfBytes(url, includeCreds) {
   if (!PortalZipParser.isValidPdfBytes(u8)) {
     throw new Error("Response was not a valid PDF (may require login)");
   }
-  return u8;
+  const cd = res.headers.get("content-disposition") || "";
+  const headerInvoiceId = PortalZipParser.parseContentDispositionInvoiceId(cd);
+  return { bytes: u8, headerInvoiceId };
 }
 
 async function resolveAndFetchInvoice(invoice) {
   const sourceUrl = invoice.sourceUrl;
   let invoiceNumber = invoice.invoiceId || "";
   let vendor = invoice.vendor || "";
-  let pdfUrl = invoice.directPdfUrl || null;
+  let pdfUrl = invoice.directPdfUrl || PortalZipParser.normalizeStripePdfUrl(sourceUrl) || null;
 
-  // For Stripe hosted invoice pages (invoice.stripe.com/i/...), parse HTML first to capture
-  // the official invoice number, merchant name, and exact signed pay.stripe.com PDF URL.
-  if (invoice.isStripeHosted || (sourceUrl && sourceUrl.includes("invoice.stripe.com/i/"))) {
+  // Fast path: fetch direct PDF (e.g. pay.stripe.com/invoice/.../pdf) in a single request
+  // and read the official invoice number from Content-Disposition.
+  const tryDirect = async (url) => {
     try {
-      const htmlRes = await fetch(sourceUrl, { method: "GET", credentials: "include", redirect: "follow" });
-      if (htmlRes.ok) {
-        const html = await htmlRes.text();
-        const parsed = PortalZipParser.parseStripeHostedInvoiceHtml(html, sourceUrl);
-        if (parsed.invoicePdfUrl) pdfUrl = parsed.invoicePdfUrl;
-        else if (parsed.receiptPdfUrl) pdfUrl = parsed.receiptPdfUrl;
-        if (parsed.invoiceNumber) invoiceNumber = parsed.invoiceNumber;
-        if (parsed.vendor) vendor = parsed.vendor;
-      }
+      return await fetchPdfBytes(url, false);
     } catch (_) {
-      // Fall back to deterministic URL mapping below
+      return await fetchPdfBytes(url, true);
     }
-    if (!pdfUrl) {
-      pdfUrl = PortalZipParser.normalizeStripePdfUrl(sourceUrl);
+  };
+
+  let fetched = null;
+  if (pdfUrl) {
+    try {
+      fetched = await tryDirect(pdfUrl);
+    } catch (_) {
+      fetched = null;
     }
   }
 
-  const targetUrl = pdfUrl || sourceUrl;
-  if (!targetUrl) {
+  // Fallback: inspect hosted invoice HTML if direct URL didn't succeed
+  if (!fetched && sourceUrl && sourceUrl.includes("invoice.stripe.com/i/")) {
+    const htmlRes = await fetch(sourceUrl, { method: "GET", credentials: "include", redirect: "follow" });
+    if (htmlRes.ok) {
+      const html = await htmlRes.text();
+      const parsed = PortalZipParser.parseStripeHostedInvoiceHtml(html, sourceUrl);
+      pdfUrl = parsed.invoicePdfUrl || parsed.receiptPdfUrl || pdfUrl;
+      if (parsed.invoiceNumber) invoiceNumber = parsed.invoiceNumber;
+      if (parsed.vendor) vendor = parsed.vendor;
+    }
+    if (pdfUrl) {
+      fetched = await tryDirect(pdfUrl);
+    }
+  }
+
+  // Final fallback for non-Stripe direct URLs
+  if (!fetched && sourceUrl) {
+    pdfUrl = sourceUrl;
+    fetched = await fetchPdfBytes(sourceUrl, true);
+  }
+
+  if (!fetched) {
     throw new Error("No downloadable PDF URL found");
   }
 
-  let bytes;
-  try {
-    bytes = await fetchPdfBytes(targetUrl, true);
-  } catch (err) {
-    // Retry without credentials in case CORS/cookie rules reject credentialed Stripe CDN fetch
-    bytes = await fetchPdfBytes(targetUrl, false);
+  if (fetched.headerInvoiceId) {
+    invoiceNumber = fetched.headerInvoiceId;
   }
 
   return {
     ok: true,
-    bytesBase64: uint8ToBase64(bytes),
-    byteLength: bytes.length,
+    bytesBase64: uint8ToBase64(fetched.bytes),
+    byteLength: fetched.bytes.length,
     invoiceNumber,
     vendor,
-    resolvedUrl: targetUrl,
+    resolvedUrl: pdfUrl || sourceUrl,
   };
 }
 

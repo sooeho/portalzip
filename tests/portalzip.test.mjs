@@ -63,6 +63,12 @@ test("normalizeStripePdfUrl and parseStripeHostedInvoiceHtml extract real PDF UR
   assert.equal(parsed.invoiceNumber, "8F3A12C4-0012");
   assert.equal(parsed.invoicePdfUrl, "https://pay.stripe.com/invoice/acct_1ABC/live_XYZ123/pdf?s=ap");
   assert.equal(parsed.receiptPdfUrl, "https://pay.stripe.com/receipts/invoices/CAcaFwo?s=ap");
+
+  assert.equal(
+    parser.parseContentDispositionInvoiceId('attachment; filename="Invoice-8F3A12C4-0012.pdf"; filename*=UTF-8\'\'Invoice-8F3A12C4-0012.pdf'),
+    "8F3A12C4-0012"
+  );
+  assert.equal(parser.parseContentDispositionInvoiceId(""), null);
 });
 
 test("extractInvoicesFromLinkDescriptors extracts, deduplicates, and sorts Stripe Billing Portal rows", () => {
