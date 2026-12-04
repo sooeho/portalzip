@@ -172,8 +172,11 @@ print('ZIP_OK')`,
   }
 });
 
-test("manifest.json host_permissions use valid Chrome match patterns (no middle wildcards)", () => {
+test("manifest.json host_permissions use valid Chrome match patterns and respect CWS field limits", () => {
   const manifest = JSON.parse(fs.readFileSync(new URL("../extension/manifest.json", import.meta.url), "utf8"));
+  assert.ok(manifest.name.length <= 75, `name too long: ${manifest.name.length}`);
+  assert.ok(manifest.short_name.length <= 12, `short_name too long: ${manifest.short_name.length}`);
+  assert.ok(manifest.description.length <= 132, `description too long: ${manifest.description.length}`);
   const all = [...(manifest.host_permissions || []), ...(manifest.optional_host_permissions || [])];
   for (const pat of all) {
     assert.match(pat, /^https:\/\/(\*|\*\.[a-z0-9.-]+|[a-z0-9.-]+)\/\*$/i, `Invalid Chrome match pattern: ${pat}`);
