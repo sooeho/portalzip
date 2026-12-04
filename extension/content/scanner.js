@@ -12,6 +12,16 @@
     if (row && row.innerText && row.innerText.length <= 500) {
       return row.innerText;
     }
+    // Walk up up to 4 ancestors for React/Tailwind div-grid tables (e.g. claude.ai, Vercel, Linear)
+    let el = anchor.parentElement;
+    for (let depth = 0; depth < 4 && el; depth++) {
+      const txt = (el.innerText || "").trim();
+      if (txt.length > 500) break;
+      if (PortalZipParser.parseInvoiceDate(txt) || PortalZipParser.parseAmount(txt).amount) {
+        return txt;
+      }
+      el = el.parentElement;
+    }
     const parent = anchor.parentElement;
     if (parent && parent.innerText && parent.innerText.length <= 300) {
       return parent.innerText;
