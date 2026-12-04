@@ -41,6 +41,7 @@ console.log(`Packaged Chrome/Edge: ${entries.length} files (${(zipBytes.length /
 // Build Firefox AMO MV3 package (uses background.scripts + gecko ID + extensionpay.com host permission)
 const ffManifest = {
   ...manifest,
+  name: "PortalZip — Bulk Invoice Downloader",
   background: {
     scripts: ["config.js", "lib/ExtPay.js", "lib/parser.js", "background.js"],
   },
